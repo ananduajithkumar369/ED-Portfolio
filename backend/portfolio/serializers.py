@@ -10,7 +10,17 @@ class ReelSerializer(serializers.ModelSerializer):
 
     def get_video_url(self, obj):
         if obj.video:
-            return obj.video.url  # 👈 THIS is the full Cloudinary URL
+            try:
+                return obj.video.url
+            except Exception:
+                video_str = str(obj.video)
+                if video_str.startswith(('http://', 'https://')):
+                    return video_str
+        # Fallback to link if it is a valid direct video URL
+        if obj.link:
+            link_lower = obj.link.lower()
+            if any(link_lower.endswith(ext) for ext in ['.mp4', '.webm', '.mov', '.ogg', '.m4v']) or 'video/upload' in link_lower:
+                return obj.link
         return None
 
 class SocialSerializer(serializers.ModelSerializer):

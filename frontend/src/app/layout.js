@@ -42,9 +42,13 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
     >
-      <body className="font-sans min-h-screen flex flex-col justify-between overflow-x-hidden relative bg-[#030014] text-slate-100 antialiased selection:bg-purple-600/30 selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="font-sans min-h-screen flex flex-col justify-between overflow-x-hidden relative bg-[#030014] text-slate-100 antialiased selection:bg-purple-600/30 selection:text-white"
+      >
         <PortfolioProvider>
           {/* Glowing particle canvas background */}
           <InteractiveStars />

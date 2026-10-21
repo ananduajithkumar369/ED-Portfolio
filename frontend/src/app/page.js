@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 import { usePortfolio } from '@/context/PortfolioContext';
-import { getMediaUrl } from '@/utils/mediaUtils';
+import { getMediaUrl, getVideoUrl, getVideoThumbnail } from '@/utils/mediaUtils';
 
 // Animation variants
 const containerVariants = {
@@ -31,13 +31,12 @@ const itemVariants = {
 
 export default function HomePage() {
   const { reels, analyticsData, projects, testimonials, socials } = usePortfolio();
-  const [hoveredReel, setHoveredReel] = useState(null);
   const [selectedMedia, setSelectedMedia] = useState(null);
 
   const handleMediaClick = (work) => {
-    const targetUrl = work.video || work.link;
-    if (targetUrl && (targetUrl.includes('instagram.com') || targetUrl.includes('youtube.com') || targetUrl.includes('youtu.be'))) {
-      window.open(targetUrl, '_blank');
+    const videoSrc = getVideoUrl(work);
+    if (!videoSrc && work.link && (work.link.includes('instagram.com') || work.link.includes('youtube.com') || work.link.includes('youtu.be'))) {
+      window.open(work.link, '_blank');
     } else {
       setSelectedMedia(work);
     }
@@ -164,97 +163,13 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredReels.map((reel) => {
-            const hasVideo = !!reel.video;
-            return (
-              <motion.div
-                key={reel.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                onMouseEnter={() => setHoveredReel(reel.id)}
-                onMouseLeave={() => setHoveredReel(null)}
-                className="glass rounded-2xl overflow-hidden border-white/5 shadow-lg group hover:border-purple-500/30 hover:shadow-[0_0_25px_rgba(168,85,247,0.1)] transition-all duration-500 relative flex flex-col h-[420px]"
-              >
-                {/* Media Viewport */}
-                <div className="h-56 relative overflow-hidden bg-black flex items-center justify-center">
-                  {hasVideo ? (
-                    <video
-                      className={`w-full h-full object-cover transition-transform duration-700 ${hoveredReel === reel.id ? 'scale-105' : 'opacity-80'}`}
-                      src={getMediaUrl(reel.video)}
-                      autoPlay={hoveredReel === reel.id}
-                      loop
-                      muted
-                      playsInline
-                      onError={(e) => {
-                        // Fallback to thumbnail if video fails to load due to ORB or 404
-                        e.target.style.display = 'none';
-                        if (e.target.nextSibling) {
-                          e.target.nextSibling.style.display = 'block';
-                        }
-                      }}
-                    />
-                  ) : null}
-                  <img
-                    src={getMediaUrl(reel.thumbnail)}
-                    alt={reel.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
-                    style={{ display: hasVideo ? 'none' : 'block' }}
-                  />
-
-                  {reel.reach && (
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-black uppercase text-purple-400 tracking-wider">
-                      {reel.reach} REACH
-                    </div>
-                  )}
-
-                  {hasVideo && hoveredReel !== reel.id && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-                      <div className="w-12 h-12 rounded-full bg-purple-600/30 border border-purple-500/40 text-purple-200 flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(168,85,247,0.3)]">
-                        <Play className="w-4 h-4 fill-current ml-0.5" />
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Card Details */}
-                <div className="p-5 flex flex-col justify-between flex-grow text-left">
-                  <div className="flex flex-col gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-purple-400">{reel.category}</span>
-                    <h3 className="text-white text-lg font-bold group-hover:text-purple-400 transition-colors uppercase leading-tight line-clamp-2">
-                      {reel.title}
-                    </h3>
-                    <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed">
-                      {reel.description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col gap-4 mt-4 border-t border-white/5 pt-4">
-                    {/* Metrics area */}
-                    {(reel.engagement) && (
-                      <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px]">Growth Metrics</span>
-                        <span className="text-green-400 font-bold flex items-center gap-1">
-                          <TrendingUp className="w-3.5 h-3.5" />
-                          {reel.engagement}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Action Button */}
-                    <button
-                      onClick={() => handleMediaClick(reel)}
-                      className="w-full py-2.5 rounded-xl glass border-purple-500/20 text-center text-[10px] font-black uppercase tracking-widest text-purple-300 hover:text-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:border-transparent transition-all flex items-center justify-center gap-1.5 shadow-[0_0_10px_rgba(168,85,247,0.05)] hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] mt-auto"
-                    >
-                      {hasVideo ? <Film className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                      {hasVideo ? 'VIEW VIDEO' : 'VIEW POST'}
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          {featuredReels.map((reel) => (
+            <ReelCard
+              key={reel.id}
+              reel={reel}
+              onSelect={() => handleMediaClick(reel)}
+            />
+          ))}
         </div>
       </section>
 
@@ -443,61 +358,176 @@ export default function HomePage() {
 
       {/* Media Modal */}
       <AnimatePresence>
-        {selectedMedia && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedMedia(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center"
-            >
-              <button
-                onClick={() => setSelectedMedia(null)}
-                className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
+        {selectedMedia && (() => {
+          const modalVideoSrc = getVideoUrl(selectedMedia);
+          const modalThumbnailSrc = getVideoThumbnail(selectedMedia, modalVideoSrc);
 
-              {!!(selectedMedia.video) ? (
-                <>
-                  <video
-                    src={getMediaUrl(selectedMedia.video)}
-                    controls
-                    autoPlay
-                    className="w-full h-full object-contain"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                      if (e.target.nextSibling) {
-                        e.target.nextSibling.style.display = 'block';
-                      }
-                    }}
-                  />
+          return (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedMedia(null)}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+            >
+              <motion.div
+                initial={{ scale: 0.95, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.95, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center"
+              >
+                <button
+                  onClick={() => setSelectedMedia(null)}
+                  className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+
+                {modalVideoSrc ? (
+                  <>
+                    <video
+                      src={modalVideoSrc}
+                      poster={modalThumbnailSrc}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="w-full h-full object-contain"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        if (e.target.nextSibling) {
+                          e.target.nextSibling.style.display = 'block';
+                        }
+                      }}
+                    />
+                    <img
+                      src={modalThumbnailSrc || getMediaUrl(selectedMedia.thumbnail)}
+                      alt={selectedMedia.title}
+                      className="w-full h-full object-contain"
+                      style={{ display: 'none' }}
+                    />
+                  </>
+                ) : (
                   <img
-                    src={getMediaUrl(selectedMedia.thumbnail)}
+                    src={modalThumbnailSrc || getMediaUrl(selectedMedia.thumbnail)}
                     alt={selectedMedia.title}
                     className="w-full h-full object-contain"
-                    style={{ display: 'none' }}
                   />
-                </>
-              ) : (
-                <img
-                  src={getMediaUrl(selectedMedia.thumbnail)}
-                  alt={selectedMedia.title}
-                  className="w-full h-full object-contain"
-                />
-              )}
+                )}
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
+          );
+        })()}
       </AnimatePresence>
     </div>
+  );
+}
+
+function ReelCard({ reel, onSelect }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const videoRef = React.useRef(null);
+  const videoSrc = getVideoUrl(reel);
+  const hasVideo = !!videoSrc;
+  const thumbnailSrc = getVideoThumbnail(reel, videoSrc);
+
+  React.useEffect(() => {
+    if (!videoRef.current) return;
+    if (isHovered && hasVideo) {
+      videoRef.current.play().catch(() => {});
+    } else {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+  }, [isHovered, hasVideo]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="glass rounded-2xl overflow-hidden border-white/5 shadow-lg group hover:border-purple-500/30 hover:shadow-[0_0_25px_rgba(168,85,247,0.1)] transition-all duration-500 relative flex flex-col h-[420px]"
+    >
+      {/* Media Viewport */}
+      <div className="h-56 relative overflow-hidden bg-black flex items-center justify-center">
+        {hasVideo ? (
+          <video
+            ref={videoRef}
+            className={`w-full h-full object-cover transition-transform duration-700 ${isHovered ? 'scale-105' : 'opacity-80'}`}
+            src={videoSrc}
+            poster={thumbnailSrc}
+            preload="metadata"
+            loop
+            muted
+            playsInline
+            onError={(e) => {
+              // Fallback to thumbnail if video fails to load due to ORB or 404
+              e.target.style.display = 'none';
+              if (e.target.nextSibling) {
+                e.target.nextSibling.style.display = 'block';
+              }
+            }}
+          />
+        ) : null}
+        <img
+          src={thumbnailSrc || getMediaUrl(reel.thumbnail)}
+          alt={reel.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
+          style={{ display: hasVideo ? 'none' : 'block' }}
+        />
+
+        {reel.reach && (
+          <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-black uppercase text-purple-400 tracking-wider">
+            {reel.reach} REACH
+          </div>
+        )}
+
+        {hasVideo && !isHovered && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
+            <div className="w-12 h-12 rounded-full bg-purple-600/30 border border-purple-500/40 text-purple-200 flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+              <Play className="w-4 h-4 fill-current ml-0.5" />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Card Details */}
+      <div className="p-5 flex flex-col justify-between flex-grow text-left">
+        <div className="flex flex-col gap-2">
+          <span className="text-[10px] font-black uppercase tracking-wider text-purple-400">{reel.category}</span>
+          <h3 className="text-white text-lg font-bold group-hover:text-purple-400 transition-colors uppercase leading-tight line-clamp-2">
+            {reel.title}
+          </h3>
+          <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed">
+            {reel.description}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-4 mt-4 border-t border-white/5 pt-4">
+          {/* Metrics area */}
+          {(reel.engagement) && (
+            <div className="flex items-center justify-between text-xs mb-1">
+              <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px]">Growth Metrics</span>
+              <span className="text-green-400 font-bold flex items-center gap-1">
+                <TrendingUp className="w-3.5 h-3.5" />
+                {reel.engagement}
+              </span>
+            </div>
+          )}
+
+          {/* Action Button */}
+          <button
+            onClick={onSelect}
+            className="w-full py-2.5 rounded-xl glass border-purple-500/20 text-center text-[10px] font-black uppercase tracking-widest text-purple-300 hover:text-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:border-transparent transition-all flex items-center justify-center gap-1.5 shadow-[0_0_10px_rgba(168,85,247,0.05)] hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] mt-auto"
+          >
+            {hasVideo ? <Film className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+            {hasVideo ? 'VIEW VIDEO' : 'VIEW POST'}
+            <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+          </button>
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
