@@ -1,171 +1,170 @@
 "use client";
-import React from 'react';
-import { motion } from 'framer-motion';
-import {
-  Cpu, Video, Paintbrush, Code, Award, Target,
-  Calendar, CheckCircle, Sparkles, BookOpen
-} from 'lucide-react';
-import { usePortfolio } from '@/context/PortfolioContext';
+import React from "react";
+import { motion } from "framer-motion";
+import { Calendar, CheckCircle2, BookOpen } from "lucide-react";
+import { usePortfolio } from "@/context/PortfolioContext";
 
 const tools = [
   {
-    name: 'CapCut & DaVinci',
-    category: 'Video Editing',
+    name: "Python & Django",
+    category: "Backend & APIs",
     percentage: 95,
-    color: 'from-purple-500 to-indigo-500',
-    glow: 'rgba(168, 85, 247, 0.4)',
-    desc: 'Specialist in rapid velocity ramps, foley sound mixing, advanced green-screen masks, and vertical short-form typography.'
+    desc: "Django, DRF, FastAPI, JWT authentication, PostgreSQL, and REST API integration.",
   },
   {
-    name: 'Photoshop',
-    category: 'Creative Design',
-    percentage: 75,
-    color: 'from-blue-500 to-cyan-500',
-    glow: 'rgba(59, 130, 246, 0.4)',
-    desc: 'High-end color matching, double-exposures, creative poster composition, and aesthetic brand kit guidelines.'
-  },
-  {
-    name: 'Canva',
-    category: 'Social Media Management',
-    percentage: 92,
-    color: 'from-pink-500 to-rose-500',
-    glow: 'rgba(236, 72, 153, 0.4)',
-    desc: 'Scalable marketing decks, collaborative client content libraries, dynamic story slides, and lightning-fast mockups.'
-  },
-  {
-    name: 'React & Next.js',
-    category: 'Frontend Engineering',
+    name: "React.js & Frontend",
+    category: "Web Development",
     percentage: 85,
-    color: 'from-cyan-500 to-teal-500',
-    glow: 'rgba(6, 182, 212, 0.4)',
-    desc: 'Highly interactive states, Framer Motion layouts, responsive CSS grid configurations, and optimized SEO bundles.'
+    desc: "React.js, JavaScript (ES6+), HTML5, CSS3, Bootstrap, and responsive UI engineering.",
   },
   {
-    name: 'Django & Python',
-    category: 'Backend Development',
+    name: "Digital Marketing",
+    category: "Growth & Paid Ads",
+    percentage: 92,
+    desc: "Meta Ads, Google Ads, SEO, audience targeting, retargeting, and A/B testing.",
+  },
+  {
+    name: "CapCut & DaVinci",
+    category: "Video Editing",
     percentage: 95,
-    color: 'from-green-500 to-emerald-500',
-    glow: 'rgba(16, 185, 129, 0.4)',
-    desc: 'REST API architectures, custom cache filters, secure SQLite/Postgres schemas, and background job queues.'
-  }
+    desc: "Velocity pacing, foley sound mixing, reel editing, and color grading in DaVinci Resolve.",
+  },
+  {
+    name: "Photoshop & Canva",
+    category: "Creative Design",
+    percentage: 85,
+    desc: "Promotional poster design, brand visuals, and high-conversion social creatives.",
+  },
 ];
-
-
 
 export default function AboutPage() {
   const { milestones } = usePortfolio();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-24 relative w-full">
-      {/* Background glow Node */}
-      <div className="absolute top-10 left-10 w-[250px] md:w-[300px] h-[250px] md:h-[300px] bg-glow-purple -z-10 rounded-full opacity-35" />
-
-      {/* 1. Personal Introduction */}
+    <div className="max-w-6xl mx-auto px-5 md:px-8 flex flex-col gap-20 w-full pt-6">
+      {/* 1. Editorial Intro */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-left">
-
-        {/* Bio Text */}
-        <div className="lg:col-span-7 flex flex-col gap-6">
-          <div className="flex items-center gap-2 px-3 py-1 bg-purple-500/10 border border-purple-500/30 text-purple-400 rounded-full text-[10px] font-black uppercase tracking-wider w-fit">
-            <Cpu className="w-3.5 h-3.5" /> Who is Anandu Ajithkumar?
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black uppercase text-white tracking-tight leading-none">
-            A Creative Brain <br />
-            Powered by <span className="text-gradient-purple-blue">Clean Logic</span>
+        <div className="lg:col-span-7 flex flex-col gap-5">
+          <span className="font-mono text-xs font-medium text-blue-700">
+            About Me
+          </span>
+          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.12]">
+            A creative editor grounded in{" "}
+            <span className="text-blue-700">
+              clean engineering.
+            </span>
           </h1>
-          <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-            I am a multi-disciplinary visual artist and full-stack engineer. I believe that modern software shouldn't just be robust—it needs to look and feel premium. Conversely, creative videography shouldn't just be pretty—it must be backed by data-driven SMM strategy to optimize engagement.
+          <p className="text-zinc-600 text-sm md:text-base leading-relaxed">
+            I am a Python Developer and Digital Marketing professional with
+            hands-on experience in web application development using Python,
+            Django, React.js, REST APIs, and PostgreSQL—alongside paid
+            advertising, SEO, and creative content strategy.
           </p>
-          <p className="text-gray-400 text-sm leading-relaxed">
-            Starting as a self-taught motion designer and editor, I learned to blend timing, audio foley, and dramatic framing to capture attention. To scale my creations, I transitioned into coding, mastering Python, Django, and modern React architectures. Today, I build the systems that serve the media I create.
+          <p className="text-zinc-600 text-sm leading-relaxed">
+            Combining AI-assisted software engineering with performance
+            marketing, Meta Ads, and video production, I build both the
+            technical systems and the creative campaigns that grow modern brands.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 mt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-zinc-200">
             {[
-              { label: 'Creative Editing', desc: 'CapCut velocity, foley layers, pacing.' },
-              { label: 'Web Systems', desc: 'React layouts, Django backend APIs.' },
-            ].map((focus, i) => (
-              <div key={i} className="flex gap-2.5 items-start">
-                <CheckCircle className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
+              {
+                label: "Creative Editing",
+                desc: "Velocity cuts, foley layers, and vertical pacing.",
+              },
+              {
+                label: "Web Systems",
+                desc: "Next.js interfaces backed by Django REST APIs.",
+              },
+            ].map((focus) => (
+              <div key={focus.label} className="flex gap-2.5 items-start">
+                <CheckCircle2 className="w-4 h-4 text-blue-700 mt-0.5 flex-shrink-0" />
                 <div className="flex flex-col">
-                  <span className="text-white text-xs font-bold uppercase tracking-wide">{focus.label}</span>
-                  <span className="text-gray-500 text-[11px] mt-0.5">{focus.desc}</span>
+                  <span className="font-display text-zinc-950 text-sm font-semibold">
+                    {focus.label}
+                  </span>
+                  <span className="text-zinc-500 text-xs mt-0.5">
+                    {focus.desc}
+                  </span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Bio Mock Photo Container */}
-        <div className="lg:col-span-5 relative w-full aspect-[4/5] rounded-3xl overflow-hidden glass border-purple-500/20 shadow-2xl flex items-center justify-center bg-black group">
-          <img
-            src="/20250906_115852(0).jpg"
-            alt="Anandu Ajithkumar Creative Editor + Developer"
-            className="w-full h-full object-cover grayscale opacity-60 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700"
-          />
-          {/* Glass floating card */}
-          <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl glass-dark border-white/10 text-left flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 to-blue-500 flex items-center justify-center text-white">
-              <Sparkles className="w-5 h-5 animate-pulse" />
+        {/* Portrait */}
+        <div className="lg:col-span-5">
+          <div className="bg-white border border-zinc-200 rounded-2xl p-3 shadow-sm">
+            <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-zinc-100">
+              <img
+                src="/20250906_115852(0).jpg"
+                alt="Anandu Ajithkumar — Creative Editor and Developer"
+                className="w-full h-full object-cover"
+              />
             </div>
-            <div className="flex flex-col justify-center">
-              <span className="text-white text-xs font-black uppercase tracking-wider">Anandu Ajithkumar</span>
+            <div className="pt-3 px-1 flex items-center justify-between">
+              <span className="font-display text-sm font-semibold text-zinc-950">
+                Anandu Ajithkumar
+              </span>
+              <span className="font-mono text-[11px] text-zinc-500">
+                Ernakulam, Kerala
+              </span>
             </div>
           </div>
         </div>
-
       </section>
 
-      {/* 2. Interactive Skill Cards */}
-      <section className="flex flex-col gap-12 w-full">
-        <div className="text-center flex flex-col gap-4">
-          <span className="text-xs font-black uppercase tracking-widest text-purple-400">Toolkit & Stack</span>
-          <h2 className="text-3xl md:text-5xl font-black uppercase text-white">Production Arsenal</h2>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto">
-            A curated list of design applications, video software, and programming frameworks I employ on a daily basis to build and scale.
+      {/* 2. Production Arsenal */}
+      <section className="flex flex-col gap-8 w-full">
+        <div className="flex flex-col gap-1.5 text-left">
+          <span className="font-mono text-xs font-medium text-blue-700">
+            Toolkit &amp; Stack
+          </span>
+          <h2 className="font-display text-2xl md:text-4xl font-bold tracking-tight text-zinc-950">
+            Production Arsenal
+          </h2>
+          <p className="text-zinc-600 text-sm max-w-xl">
+            The editing suites, design tools, and software frameworks I rely on
+            to deliver projects end to end.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
           {tools.map((tool, idx) => (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={tool.name}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              whileHover={{ y: -5 }}
-              className="glass p-5 rounded-2xl border-white/5 relative group text-left flex flex-col justify-between min-h-[220px]"
+              transition={{ delay: idx * 0.05 }}
+              className="surface-card p-5 rounded-xl flex flex-col justify-between min-h-[210px] transition-all duration-200"
             >
-              <div
-                className="absolute top-0 left-0 w-full h-full -z-10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: `radial-gradient(circle at 50% 10%, ${tool.glow} 0%, transparent 60%)`
-                }}
-              />
-
-              <div className="flex flex-col gap-2">
-                <span className="text-[9px] font-black uppercase tracking-widest text-gray-500">{tool.category}</span>
-                <h3 className="text-white font-extrabold text-lg uppercase tracking-wide group-hover:text-purple-400 transition-colors">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-mono text-[11px] text-zinc-500">
+                  {tool.category}
+                </span>
+                <h3 className="font-display text-zinc-950 font-semibold text-base">
                   {tool.name}
                 </h3>
-                <p className="text-gray-400 text-[11px] leading-relaxed line-clamp-4 mt-1">
+                <p className="text-zinc-600 text-xs leading-relaxed mt-1">
                   {tool.desc}
                 </p>
               </div>
 
-              {/* Progress and percentage meter */}
-              <div className="mt-4">
-                <div className="flex items-center justify-between text-[10px] font-bold text-gray-400 mb-1">
-                  <span>PROFICIENCY</span>
-                  <span className="text-white">{tool.percentage}%</span>
+              <div className="mt-5 pt-3 border-t border-zinc-100">
+                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 mb-1.5">
+                  <span>Proficiency</span>
+                  <span className="text-zinc-950 font-semibold">
+                    {tool.percentage}%
+                  </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-zinc-100 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${tool.percentage}%` }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.3 }}
-                    className={`h-full bg-gradient-to-r ${tool.color}`}
+                    transition={{ duration: 0.7, delay: 0.15 }}
+                    className="h-full bg-zinc-950 rounded-full"
                   />
                 </div>
               </div>
@@ -174,48 +173,48 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Timeline / Experience Section */}
-      <section className="flex flex-col gap-12 w-full relative">
-        <div className="absolute bottom-10 right-10 w-[250px] md:w-[300px] h-[250px] md:h-[300px] bg-glow-blue -z-10 rounded-full opacity-35" />
-
-        <div className="text-left flex flex-col gap-3">
-          <span className="text-xs font-black uppercase tracking-widest text-purple-400">Milestones</span>
-          <h2 className="text-3xl md:text-5xl font-black uppercase text-white">Experience Timeline</h2>
-          <p className="text-gray-400 text-sm max-w-lg">
-            A look back at the roles, events, and consulting opportunities that allowed me to sharpen my editing and dev workflows.
+      {/* 3. Experience Timeline */}
+      <section className="flex flex-col gap-8 w-full">
+        <div className="text-left flex flex-col gap-1.5">
+          <span className="font-mono text-xs font-medium text-blue-700">
+            Experience
+          </span>
+          <h2 className="font-display text-2xl md:text-4xl font-bold tracking-tight text-zinc-950">
+            Milestones &amp; Roles
+          </h2>
+          <p className="text-zinc-600 text-sm max-w-lg">
+            Key collaborations, client engagements, and engineering milestones
+            along the way.
           </p>
         </div>
 
-        <div className="relative max-w-3xl mx-auto w-full flex flex-col gap-8 pl-8 md:pl-12 border-l border-white/10 mt-4">
+        <div className="relative max-w-3xl w-full flex flex-col gap-6 pl-7 border-l border-zinc-200">
           {milestones.map((milestone, idx) => (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, x: -20 }}
+              key={milestone.id || idx}
+              initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.15 }}
-              className="relative group text-left"
+              transition={{ delay: idx * 0.08 }}
+              className="relative text-left"
             >
-              {/* Timeline bubble bullet */}
-              <div className="absolute -left-[41px] md:-left-[57px] top-1.5 w-5 h-5 rounded-full bg-[#030014] border-2 border-purple-500 flex items-center justify-center group-hover:scale-125 group-hover:border-purple-400 transition-transform duration-300">
-                <div className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping" />
-              </div>
+              <div className="absolute -left-[33px] top-6 w-3 h-3 rounded-full bg-zinc-950 ring-4 ring-[#FAFAFA]" />
 
-              <div className="flex flex-col gap-2 glass p-6 rounded-2xl border-white/5 hover:border-purple-500/20 transition-all">
-                <span className="text-xs font-black text-purple-400 flex items-center gap-1.5">
+              <div className="surface-card p-6 rounded-xl flex flex-col gap-1.5 transition-all duration-200">
+                <span className="font-mono text-xs font-medium text-blue-700 inline-flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
                   {milestone.year}
                 </span>
 
-                <h3 className="text-white text-xl font-extrabold uppercase tracking-wide">
+                <h3 className="font-display text-zinc-950 text-lg font-semibold">
                   {milestone.role}
                 </h3>
 
-                <span className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">
+                <span className="text-xs font-medium text-zinc-500">
                   {milestone.company}
                 </span>
 
-                <p className="text-gray-400 text-xs leading-relaxed mt-2 border-t border-white/5 pt-3">
+                <p className="text-zinc-600 text-xs md:text-sm leading-relaxed mt-2 pt-3 border-t border-zinc-100">
                   {milestone.desc}
                 </p>
               </div>
@@ -224,23 +223,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Passion Pitch / Callout */}
-      <section className="glass rounded-3xl p-8 md:p-12 border-white/5 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 text-left max-w-5xl mx-auto w-full">
-        <div className="flex flex-col gap-2.5 max-w-xl">
-          <span className="text-xs font-black uppercase tracking-widest text-purple-400 flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> Continuous Learning</span>
-          <h3 className="text-white text-xl md:text-3xl font-black uppercase tracking-tight">
-            Currently Diving Deeper Into AI-Powered Creative Renders
+      {/* 4. Continuous Learning */}
+      <section className="bg-white border border-zinc-200 rounded-2xl p-7 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-left">
+        <div className="flex flex-col gap-2 max-w-2xl">
+          <span className="font-mono text-xs font-medium text-blue-700 inline-flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5" /> Continuous Learning
+          </span>
+          <h3 className="font-display text-zinc-950 text-xl md:text-2xl font-bold tracking-tight">
+            Exploring computer-vision workflows and AI-assisted media tools.
           </h3>
-          <p className="text-gray-400 text-xs leading-relaxed">
-            I am actively building real-time CV pipelines mapping Python datasets to web interfaces. My goal is to make every tool highly accessible with intuitive audio feedback loops.
+          <p className="text-zinc-600 text-xs md:text-sm leading-relaxed">
+            Currently connecting Python computer-vision pipelines with modern
+            web interfaces to build practical, accessible creator tools.
           </p>
         </div>
-        <div className="flex-shrink-0 w-24 h-24 rounded-full bg-gradient-to-tr from-purple-600 to-blue-500 flex items-center justify-center text-white text-4xl shadow-[0_0_20px_rgba(168,85,247,0.4)]">
-          <Award className="w-10 h-10 animate-bounce" />
-        </div>
       </section>
-
     </div>
   );
 }
-

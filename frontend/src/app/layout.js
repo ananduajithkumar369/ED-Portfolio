@@ -1,41 +1,50 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PortfolioProvider } from "@/context/PortfolioContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import InteractiveStars from "@/components/InteractiveStars";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata = {
-  title: "Anandu Ajithkumar | Creative Editor & Full-Stack Developer Portfolio",
-  description: "Explore the premium dark-themed portfolio of Anandu Ajithkumar, combining cinematic video editing showcases, social media management metrics, and high-performance full-stack web applications.",
+  title: "Anandu Ajithkumar — Python Developer & Digital Marketer",
+  description:
+    "Portfolio of Anandu Ajithkumar: Python, Django, React.js development, digital marketing campaigns, Meta Ads, and video editing.",
   keywords: [
-    "Anandu Ajithkumar", "Anandu", "Video Editor Portfolio", "Creative Editor", "Full Stack Developer", 
-    "Capcut Editor", "Django React Developer", "Instagram SMM Dashboard", "Kerala Video Editor"
+    "Anandu Ajithkumar",
+    "Video Editor Portfolio",
+    "Creative Editor",
+    "Full Stack Developer",
+    "Django React Developer",
+    "Social Media Management",
+    "Kerala Video Editor",
   ],
   authors: [{ name: "Anandu Ajithkumar" }],
   openGraph: {
-    title: "Anandu Ajithkumar | Creative Editor & Full-Stack Developer",
-    description: "Bridging the gap between cinematic storytelling and complex software engineering. Check out editing analytics and code projects.",
+    title: "Anandu Ajithkumar — Video Editor & Full-Stack Developer",
+    description:
+      "Commercial video editing, social media strategy, and full-stack web engineering.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anandu Ajithkumar | Creative Editor & Developer",
-    description: "Cinematic video showcases + high-performance full-stack web applications.",
-  }
+    title: "Anandu Ajithkumar — Video Editor & Developer",
+    description:
+      "Commercial video editing, social media strategy, and full-stack web engineering.",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -43,25 +52,19 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
+      className={`${poppins.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <body
         suppressHydrationWarning
-        className="font-sans min-h-screen flex flex-col justify-between overflow-x-hidden relative bg-[#030014] text-slate-100 antialiased selection:bg-purple-600/30 selection:text-white"
+        className="font-sans min-h-screen flex flex-col justify-between overflow-x-hidden bg-[#FAFAFA] text-zinc-900 antialiased selection:bg-blue-100 selection:text-blue-900"
       >
         <PortfolioProvider>
-          {/* Glowing particle canvas background */}
-          <InteractiveStars />
-          
-          {/* Global floating header */}
           <Navbar />
-          
-          {/* Main content body with custom spacer for floating header */}
-          <main className="w-full relative z-10 flex-grow pt-28 pb-12 flex flex-col">
+
+          <main className="w-full flex-grow pt-28 pb-20 flex flex-col">
             {children}
           </main>
-          
-          {/* Global footer */}
+
           <Footer />
         </PortfolioProvider>
       </body>

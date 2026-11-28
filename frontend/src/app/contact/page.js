@@ -1,45 +1,43 @@
 "use client";
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { usePortfolio } from '@/context/PortfolioContext';
-import { 
-  Mail, MessageSquare, Instagram, Linkedin, Send, 
-  CheckCircle, Sparkles, AlertCircle, Phone 
-} from 'lucide-react';
-
-import * as LucideIcons from 'lucide-react';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePortfolio } from "@/context/PortfolioContext";
+import { Send, CheckCircle2, AlertCircle, ArrowUpRight } from "lucide-react";
+import * as LucideIcons from "lucide-react";
 
 export default function ContactPage() {
   const { addContactSubmission, contactChannels } = usePortfolio();
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: 'Video Editing',
-    message: ''
+    name: "",
+    email: "",
+    subject: "Video Editing",
+    message: "",
   });
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
-    if (error) setError('');
+    if (error) setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Simple validation
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError('Please fill in all standard secure lines.');
+
+    if (
+      !formData.name.trim() ||
+      !formData.email.trim() ||
+      !formData.message.trim()
+    ) {
+      setError("Please fill in your name, email, and project details.");
       return;
     }
 
     setIsSubmitting(true);
-    
+
     try {
-      // Send directly to Web3Forms API
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -56,191 +54,215 @@ export default function ContactPage() {
       });
 
       const result = await response.json();
-      
+
       if (result.success) {
-        addContactSubmission(formData); // Still save it locally to your dashboard
+        addContactSubmission(formData);
         setIsSubmitting(false);
         setSuccess(true);
-        
-        // Reset form
+
         setFormData({
-          name: '',
-          email: '',
-          subject: 'Video Editing',
-          message: ''
+          name: "",
+          email: "",
+          subject: "Video Editing",
+          message: "",
         });
 
-        // Clear success modal after 4 seconds
         setTimeout(() => setSuccess(false), 4000);
       } else {
         setIsSubmitting(false);
-        setError("Transmission failed. Please try again or use direct channels.");
+        setError(
+          "Could not send your message. Please try again or reach out directly."
+        );
       }
-    } catch (err) {
+    } catch {
       setIsSubmitting(false);
-      setError("Network error. Could not connect to transmission servers.");
+      setError("Network error. Unable to reach the form service right now.");
     }
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-12 relative w-full">
-      {/* Background glow node */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[250px] md:w-[350px] h-[250px] md:h-[350px] bg-glow-purple -z-10 rounded-full opacity-35" />
-
+    <div className="max-w-6xl mx-auto px-5 md:px-8 flex flex-col gap-12 w-full pt-6">
       {/* Header */}
-      <div className="text-left flex flex-col gap-3">
-        <div className="flex items-center gap-2 px-3 py-1 bg-purple-500/10 border border-purple-500/30 text-purple-400 rounded-full text-[10px] font-black uppercase tracking-wider w-fit">
-          <MessageSquare className="w-3.5 h-3.5" /> Secure Line
-        </div>
-        <h1 className="text-4xl md:text-6xl font-black uppercase text-white tracking-tight leading-none">
-          Initiate <span className="text-gradient-purple-blue">Contact</span>
+      <div className="text-left flex flex-col gap-2.5">
+        <span className="font-mono text-xs font-medium text-blue-700">
+          Contact
+        </span>
+        <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950">
+          Start a{" "}
+          <span className="text-blue-700">
+            conversation
+          </span>
         </h1>
-        <p className="text-gray-400 text-sm max-w-xl">
-          Let's align. Send a secure brief to discuss video editing, SMM, or custom web architecture.
+        <p className="text-zinc-600 text-sm md:text-base max-w-xl leading-relaxed">
+          Share a brief for reel editing, social media management, or custom
+          Django and React development.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left mt-4">
-        
-        {/* Left Column: Direct Access Channels */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-2">Direct Channels</span>
-          
-          {(contactChannels && contactChannels.length > 0 ? contactChannels : []).map((ch, idx) => {
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
+        {/* Left Column: Direct Channels */}
+        <div className="lg:col-span-5 flex flex-col gap-3.5">
+          <span className="font-mono text-xs font-medium text-zinc-500">
+            Direct channels
+          </span>
+
+          {(contactChannels && contactChannels.length > 0
+            ? contactChannels
+            : []
+          ).map((ch, idx) => {
             const Icon = LucideIcons[ch.icon_name] || LucideIcons.Mail;
             return (
-              <motion.a
-                key={idx}
+              <a
+                key={ch.id || idx}
                 href={ch.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ x: 5 }}
-                className={`glass p-5 rounded-2xl border-white/5 flex gap-4 transition-all duration-300 ${ch.color_classes}`}
+                className="surface-card p-5 rounded-xl flex items-start justify-between gap-4 transition-all duration-200 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-current flex-shrink-0">
-                  <Icon className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-800 group-hover:bg-zinc-950 group-hover:text-white group-hover:border-zinc-950 transition-colors flex-shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="flex flex-col gap-0.5 min-w-0">
+                    <span className="font-display text-zinc-950 text-sm font-semibold">
+                      {ch.name}
+                    </span>
+                    <span className="text-zinc-800 font-mono text-xs truncate">
+                      {ch.value}
+                    </span>
+                    <p className="text-zinc-500 text-xs leading-relaxed mt-1">
+                      {ch.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <span className="text-white text-xs font-black uppercase tracking-wider">{ch.name}</span>
-                  <span className="text-white font-mono text-xs font-bold">{ch.value}</span>
-                  <p className="text-gray-500 text-[10px] leading-relaxed mt-0.5">{ch.desc}</p>
-                </div>
-              </motion.a>
+                <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 flex-shrink-0 mt-0.5 transition-colors" />
+              </a>
             );
           })}
         </div>
 
-        {/* Right Column: Secure Submission Form */}
-        <div className="lg:col-span-7 flex flex-col gap-4">
-          <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-2">Secure Message Transmission</span>
-          
-          <div className="glass rounded-3xl p-6 md:p-8 border-white/5 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-glow-blue opacity-30 -mr-16 -mt-16 rounded-full" />
-            
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5 z-10 relative">
+        {/* Right Column: Contact Form */}
+        <div className="lg:col-span-7 flex flex-col gap-3.5">
+          <span className="font-mono text-xs font-medium text-zinc-500">
+            Send a message
+          </span>
+
+          <div className="bg-white border border-zinc-200 rounded-2xl p-6 md:p-8 shadow-[0_1px_3px_rgba(9,9,11,0.04)]">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               {error && (
-                <div className="p-4 rounded-xl bg-red-950/40 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-red-500" />
-                  {error}
+                <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+                  <span>{error}</span>
                 </div>
               )}
 
-              {/* Success Feedback Modal Bubble */}
               <AnimatePresence>
                 {success && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: -10 }}
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="p-4 rounded-xl bg-green-950/40 border border-green-500/30 text-green-300 text-xs flex items-center gap-2 shadow-[0_0_15px_rgba(34,197,94,0.15)]"
+                    exit={{ opacity: 0, y: -6 }}
+                    className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2"
                   >
-                    <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span>Message sent successfully! I'll get back to you shortly.</span>
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <span>
+                      Message sent successfully. I&apos;ll get back to you
+                      shortly.
+                    </span>
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              {/* Grid name & email */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-black uppercase text-gray-500 tracking-wider">Your Identity Name</label>
-                  <input 
-                    type="text" 
+                  <label className="text-xs font-medium text-zinc-700">
+                    Name
+                  </label>
+                  <input
+                    type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="e.g. Anandu Dev"
-                    className="w-full px-4 py-3 rounded-xl glass border-white/10 text-xs text-white focus:outline-none focus:border-purple-500/50 transition-colors"
+                    placeholder="Your name"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all"
                   />
                 </div>
-                
+
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-black uppercase text-gray-500 tracking-wider">Your Secure Email</label>
-                  <input 
-                    type="email" 
+                  <label className="text-xs font-medium text-zinc-700">
+                    Email
+                  </label>
+                  <input
+                    type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="e.g. client@agency.com"
-                    className="w-full px-4 py-3 rounded-xl glass border-white/10 text-xs text-white focus:outline-none focus:border-purple-500/50 transition-colors"
+                    placeholder="you@company.com"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all"
                   />
                 </div>
               </div>
 
-              {/* Subject Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] font-black uppercase text-gray-500 tracking-wider">Inquiry Category</label>
-                <select 
+                <label className="text-xs font-medium text-zinc-700">
+                  Inquiry type
+                </label>
+                <select
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl glass border-white/10 text-xs text-white focus:outline-none focus:border-purple-500/50 transition-colors bg-[#0a0a14] [&>option]:bg-[#0a0a14] [&>option]:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all"
                 >
-                  <option value="Video Editing">Vertical Reel Editing Showcase</option>
-                  <option value="SMM Management">Instagram SMM & Analytics Growth</option>
-                  <option value="Full-Stack Dev">Django + React Custom App Development</option>
-                  <option value="Creative Design">Brand Identity & Digital Poster Vectoring</option>
+                  <option value="Video Editing">
+                    Vertical Reel &amp; Commercial Editing
+                  </option>
+                  <option value="SMM Management">
+                    Digital Marketing, Meta Ads &amp; SMM
+                  </option>
+                  <option value="Full-Stack Dev">
+                    Django + React Web Development
+                  </option>
+                  <option value="Creative Design">
+                    Brand Identity &amp; Poster Design
+                  </option>
                 </select>
               </div>
 
-              {/* Secure Message Content */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] font-black uppercase text-gray-500 tracking-wider">Transmission Payload Message</label>
-                <textarea 
+                <label className="text-xs font-medium text-zinc-700">
+                  Project details
+                </label>
+                <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
-                  placeholder="Outline the specifications of your campaign, design vectors, or engineering deadlines..."
-                  className="w-full px-4 py-3 rounded-xl glass border-white/10 text-xs text-white focus:outline-none focus:border-purple-500/50 transition-colors resize-none leading-relaxed"
+                  placeholder="Tell me about your timeline, scope, or creative goals..."
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all resize-none leading-relaxed"
                 />
               </div>
 
-              {/* Action Trigger */}
-              <button 
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 to-blue-500 text-white font-bold uppercase text-xs tracking-widest shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 group disabled:opacity-50 disabled:pointer-events-none"
+                className="w-full py-3 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    Transmitting Payload...
+                    Sending message...
                   </>
                 ) : (
                   <>
-                    <Send className="w-3.5 h-3.5 fill-current group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    Dispatch Secure Transmission
+                    <Send className="w-4 h-4" />
+                    Send message
                   </>
                 )}
               </button>
-
             </form>
           </div>
         </div>
-
       </div>
     </div>
   );
 }
-
